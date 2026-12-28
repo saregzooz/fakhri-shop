@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید - فروشگاه سرگزوز فخری</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root { --primary-red: #af3d43; --dark-bg: #0d0f12; --card-bg: #1a1d22; --text-light: #fff; --text-muted: #bbb; --border-color: #3a3e46; }
+        body { background-color: var(--dark-bg); color: var(--text-light); font-family: Tahoma, Arial, sans-serif; }
+        .cart-page { max-width: 800px; margin: 40px auto; padding: 20px; direction: rtl; }
+        .cart-page h1 { color: #fff; text-align: center; margin-bottom: 30px; }
+        .cart-empty { color: #bbb; text-align: center; padding: 40px; font-size: 18px; }
+        .cart-item { display: flex; align-items: center; gap: 15px; background: #1a1d22; border: 1px solid #3a3e46; border-radius: 12px; padding: 15px; margin-bottom: 12px; }
+        .cart-item img { width: 80px; height: 80px; object-fit: contain; border-radius: 8px; background: #fff; }
+        .cart-item-info { flex: 1; color: #fff; }
+        .cart-item-info h3 { margin: 0 0 5px; font-size: 16px; }
+        .cart-item-info p { margin: 0; color: #bbb; font-size: 14px; }
+        .cart-item-qty { color: #fff; font-weight: bold; font-size: 18px; min-width: 30px; text-align: center; }
+        .cart-item-remove { background: #7a282c; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+        .cart-total { text-align: center; margin-top: 25px; font-size: 22px; color: #fff; font-weight: bold; }
+        .cart-back { display: block; text-align: center; margin-top: 20px; }
+        .cart-back a { color: #af3d43; text-decoration: none; font-size: 16px; }
+
+        /* Checkout Form Styles */
+        .checkout-section { background: #1a1d22; border: 1px solid #3a3e46; border-radius: 12px; padding: 20px; margin-top: 30px; }
+        .checkout-section h2 { color: #fff; margin-top: 0; border-bottom: 1px solid #3a3e46; padding-bottom: 10px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #bbb; }
+        .form-control { width: 100%; padding: 10px; background: #0d0f12; border: 1px solid #3a3e46; border-radius: 6px; color: #fff; box-sizing: border-box; }
+        .form-control:focus { border-color: #af3d43; outline: none; }
+        .btn-submit { background: #af3d43; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; transition: background 0.2s; }
+        .btn-submit:hover { background: #923237; }
+        .btn-submit:disabled { background: #555; cursor: not-allowed; }
+
+        /* Order Success Panel */
+        .order-success-panel { display: none; background: #1a1d22; border: 1px solid #28a745; border-radius: 12px; padding: 20px; margin-top: 30px; text-align: center; }
+        .success-icon { font-size: 40px; color: #28a745; margin-bottom: 10px; }
+        .order-message-box { width: 100%; height: 150px; background: #0d0f12; border: 1px solid #3a3e46; color: #ddd; padding: 10px; margin-top: 15px; border-radius: 6px; resize: none; font-family: monospace; white-space: pre; }
+        .action-buttons { display: flex; gap: 10px; margin-top: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-action { padding: 10px 15px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; }
+        .btn-copy { background: #007bff; color: white; }
+        .btn-eitaa { background: #af3d43; color: white; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-finish { background: #28a745; color: white; margin-top: 10px; width: 100%; }
+
+        @media (max-width: 600px) {
+            .cart-item { flex-direction: column; align-items: flex-start; }
+            .cart-item img { margin-bottom: 10px; }
+            .cart-item-info { width: 100%; }
+            .cart-item-remove { align-self: flex-end; }
+        }
+    </style>
+</head>
+<body style="background: #0d0f12;">
+    <div class="cart-page">
+        <h1>سبد خرید</h1>
+        
+        <div id="cartItems"></div>
+        <div id="cartTotal" class="cart-total"></div>
+        
+        <!-- Checkout Form -->
+        <div id="checkoutFormContainer" class="checkout-section" style="display:none;">
+            <h2>تکمیل سفارش</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="fullName">نام و نام خانوادگی <span style="color:red">*</span></label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">شماره موبایل <span style="color:red">*</span></label>
+                    <input type="tel" id="phone" class="form-control" placeholder="09xxxxxxxxx" required pattern="09[0-9]{9}">
+                </div>
+                <div class="form-group">
+                    <label for="address">آدرس کامل پستی <span style="color:red">*</span></label>
+                    <textarea id="address" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="note">توضیحات (اختیاری)</label>
+                    <textarea id="note" class="form-control" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">ثبت نهایی و دریافت کد پیگیری</button>
+            </form>
+        </div>
+
+        <!-- Order Success / Manual Send Instructions -->
+        <div id="orderSuccessPanel" class="order-success-panel">
+            <div class="success-icon">✓</div>
+            <h3>سفارش شما آماده ارسال است</h3>
+            <p>لطفاً متن زیر را کپی کرده و به شماره فروشگاه در ایتا ارسال کنید.</p>
+            
+            <textarea id="finalOrderMessage" class="order-message-box" readonly></textarea>
+            
+            <div class="action-buttons">
+                <button id="copyBtn" class="btn-action btn-copy">کپی متن پیام</button>
+                <a href="https://eitaa.com" target="_blank" class="btn-action btn-eitaa">باز کردن ایتا</a>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 14px; color: #bbb;">
+                شماره فروشگاه: <strong style="color: #fff; direction: ltr; display: inline-block;">09966774724</strong>
+            </p>
+
+            <button id="finishOrderBtn" class="btn-action btn-finish">سفارش خود را ارسال کردم / پایان</button>
+        </div>
+
+        <div class="cart-back" style="margin-top: 40px;"><a href="index.html">بازگشت به فروشگاه</a></div>
+    </div>
+    
+    <script src="cart.js"></script>
+</body>
+</html>

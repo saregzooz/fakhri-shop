@@ -1,0 +1,429 @@
+/* ============================================
+   استایل‌های عمومی و ریست
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background-color: #0d0f12;
+    color: #ffffff;
+    direction: rtl;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ============================================
+   هدر و ناوبری
+   ============================================ */
+header {
+    background-color: #1a1d23;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    direction: rtl;
+    border-bottom: 2px solid #af3d43;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: #2b2f36;
+    color: #ff6b6b;
+}
+
+/* ============================================
+   لینک سبد خرید در ناوبری
+   ============================================ */
+.cart-link-nav {
+    background-color: #af3d43 !important;
+    color: #ffffff !important;
+    padding: 8px 18px !important;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cart-link-nav:hover {
+    background-color: #c94a50 !important;
+    color: #ffffff !important;
+}
+
+/* ============================================
+   بخش خوش‌آمدگویی (Welcome)
+   ============================================ */
+.welcome {
+    background: linear-gradient(135deg, #0d0f12 0%, #050608 100%);
+    padding: 80px 40px;
+    border-bottom: 3px solid #af3d43;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    direction: rtl;
+}
+
+.welcome-content {
+    max-width: 650px;
+}
+
+.welcome h1 {
+    font-size: 38px;
+    color: #ffffff;
+    text-shadow:
+        1px 1px 0px #444,
+        2px 2px 0px #333,
+        3px 3px 0px #222,
+        4px 4px 10px rgba(0, 0, 0, 0.7);
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.welcome a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.welcome-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.welcome-btn {
+    background-color: #4d1b1d;
+    color: #ffffff !important;
+    padding: 12px 25px;
+    border-radius: 8px;
+    display: inline-block;
+    font-weight: bold;
+    border: 1px solid #7a282c;
+    transition: background-color 0.3s ease;
+}
+
+.welcome-btn:hover {
+    background-color: #ff1e1e;
+}
+
+.welcome-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 480px;
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    outline: none;
+    background: transparent;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.3) 75%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.3) 75%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* ============================================
+   بخش محصولات
+   ============================================ */
+.products-section {
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0d0f12 0%, #050608 100%);
+    border-bottom: 3px solid #af3d43;
+    text-align: center;
+    direction: rtl;
+}
+
+.section-title {
+    display: inline-block;
+    font-size: 32px;
+    color: #ffffff;
+    background-color: #23262d;
+    border: 1px solid #3a3e46;
+    padding: 14px 35px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #bbbbbb;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.product-list {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 20px 5px 25px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    cursor: grab;
+    user-select: none;
+    text-align: center;
+}
+
+.product-list.dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+}
+
+.product-list img {
+    -webkit-user-drag: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+.product-list .product-card {
+    flex: 0 0 310px;
+    scroll-snap-align: start;
+    background-color: #ffffff;
+    border: 1px solid #44484f;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(0,0,0,.45);
+    text-align: center;
+    padding: 18px;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.product-list .product-card:hover {
+    transform: translateY(-6px);
+    border-color: #6b7078;
+    box-shadow: 0 10px 22px rgba(0,0,0,.5);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.product-price {
+    display: block;
+    color: #333333;
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 28px;
+    margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.07);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.add-to-cart {
+    background-color: #2b2f36;
+    color: #ffffff;
+    border: 1px solid #4a4f58;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    width: 100%;
+    transition: background-color .3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: #454b54;
+}
+
+.product-list::-webkit-scrollbar {
+    height: 10px;
+}
+
+.product-list::-webkit-scrollbar-thumb {
+    background-color: #555b63;
+    border-radius: 10px;
+}
+
+.product-list::-webkit-scrollbar-track {
+    background-color: #1c1f24;
+    border-radius: 10px;
+}
+
+/* ============================================
+   بخش درباره ما
+   ============================================ */
+.about-section {
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0d0f12 0%, #050608 100%);
+    color: #ffffff;
+    text-align: right;
+    direction: rtl;
+}
+
+/* ============================================
+   فوتر
+   ============================================ */
+footer {
+    background-color: #1a1d23;
+    color: #bbbbbb;
+    text-align: center;
+    padding: 25px 20px;
+    border-top: 2px solid #af3d43;
+    direction: rtl;
+    font-size: 14px;
+}
+
+/* ============================================
+   واکنش‌گرا (Responsive)
+   ============================================ */
+@media (max-width: 900px) {
+    .welcome {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+        gap: 25px;
+    }
+    .welcome-buttons {
+        justify-content: center;
+    }
+    .welcome-image {
+        min-width: 0;
+        width: 100%;
+        height: 260px;
+    }
+    .welcome h1 {
+        font-size: 30px;
+    }
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+    nav {
+        justify-content: center;
+        gap: 10px;
+    }
+    nav a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 24px;
+        padding: 12px 20px;
+    }
+    .product-list .product-card {
+        flex: 0 0 235px;
+        padding: 14px;
+    }
+    .product-card img {
+        height: 185px;
+    }
+    .product-list {
+        gap: 14px;
+        padding: 15px 5px 20px;
+    }
+    .product-list .product-card:hover {
+        transform: none;
+    }
+    .logo {
+        font-size: 20px;
+    }
+    .logo img {
+        height: 35px;
+    }
+    nav {
+        gap: 8px;
+    }
+    nav a {
+        font-size: 13px;
+        padding: 5px 8px;
+    }
+    .cart-link-nav {
+        padding: 6px 12px !important;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 10px;
+    }
+    .logo {
+        font-size: 18px;
+    }
+    nav {
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav a {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+    .welcome {
+        padding: 35px 15px;
+    }
+    .welcome h1 {
+        font-size: 24px;
+    }
+}
