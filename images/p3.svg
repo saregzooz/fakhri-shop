@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f36"/><stop offset=".5" stop-color="#9aa3ad"/><stop offset="1" stop-color="#4a5058"/></linearGradient>
+<radialGradient id="r"><stop offset="60%" stop-color="#111"/><stop offset="85%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#e5e7eb"/></radialGradient></defs>
+<rect width="600" height="450" fill="#f3f4f6"/>
+<rect x="70" y="185" width="220" height="80" rx="40" fill="url(#g)"/>
+<ellipse cx="290" cy="225" rx="95" ry="78" fill="url(#g)" stroke="#d1d5db" stroke-width="3"/>
+<ellipse cx="295" cy="225" rx="62" ry="50" fill="url(#r)"/>
+<text x="300" y="360" text-anchor="middle" font-family="Tahoma" font-size="26" fill="#374151">سر اگزوز مدل 3</text>
+</svg>
